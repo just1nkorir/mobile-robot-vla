@@ -1,0 +1,45 @@
+# ── Topics (actual yahboom topics) ───────────────────────────────────────────
+topics:
+  camera:  /cam_1/color/image_raw
+  odom:    /mecanum_drive_controller/odom
+  cmd_vel: /mecanum_drive_controller/cmd_vel
+  clock:   /clock
+
+# ── Image ─────────────────────────────────────────────────────────────────────
+image_size: [224, 224]
+
+# ── Action space ──────────────────────────────────────────────────────────────
+action_dims: 2
+
+action_limits:
+  linear_x:  [-0.3, 0.3]
+  angular_z: [-0.8, 0.8]
+
+# ── OpenVLA inference server ──────────────────────────────────────────────────
+server_url: http://localhost:8000/act
+unnorm_key: sim_nav_dataset
+control_hz: 5
+
+# ── Goal locations from house.world ──────────────────────────────────────────
+goals:
+  bed:               [-6.2,  2.0]
+  reading desk:      [-9.0,  2.1]
+  sofa:              [ 0.3, -1.9]
+  coffee table:      [ 1.5, -1.7]
+  balcony table:     [-0.6,  4.1]
+  kitchen table:     [ 6.6,  1.0]
+  cooking bench:     [ 9.0, -3.4]
+  fitness equipment: [ 3.5,  3.2]
+  door:              [ 6.0, -5.5]
+
+goal_reached_threshold: 0.6   # slightly larger for complex environment
+
+# ── Episode collection ────────────────────────────────────────────────────────
+save_dir: /tmp/nav_episodes
+max_episode_steps: 60
+min_episode_steps: 5
+n_episodes: 500
+
+# ── Gazebo ────────────────────────────────────────────────────────────────────
+gz_model_name: rosmaster_x3
+gz_world_name: default

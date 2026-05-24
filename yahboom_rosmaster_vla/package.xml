@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>yahboom_rosmaster_vla</name>
+  <version>0.1.0</version>
+  <description>
+    OpenVLA data collection and inference for the ROSMASTER X3
+  </description>
+  <maintainer email="you@email.com">You</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <buildtool_depend>ament_cmake_python</buildtool_depend>
+
+  <exec_depend>yahboom_rosmaster_gazebo</exec_depend>
+  <exec_depend>yahboom_rosmaster_bringup</exec_depend>
+  <exec_depend>yahboom_rosmaster_localization</exec_depend>
+
+  <depend>rclpy</depend>
+  <depend>sensor_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>nav_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>cv_bridge</depend>
+  <depend>image_transport</depend>
+  <depend>tf2_ros</depend>
+
+  <exec_depend>teleop_twist_keyboard</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>
